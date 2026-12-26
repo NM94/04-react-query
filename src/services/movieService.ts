@@ -25,7 +25,7 @@ interface FetchMoviesParams {
 export const fetchMovies = async ({
   query,
   page = 1,
-}: FetchMoviesParams): Promise<Movie[]> => {
+}: FetchMoviesParams): Promise<FetchMoviesResponse> => {
   const response = await axiosInstance.get<FetchMoviesResponse>(
     "/search/movie",
     {
@@ -33,8 +33,8 @@ export const fetchMovies = async ({
         query,
         page,
       },
-    }
+    },
   );
 
-  return response.data.results;
+  return response.data;
 };
